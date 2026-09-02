@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include "ethernet.h"
+#include "mac_table.h"
 
 int main(void)
 {
@@ -13,6 +14,10 @@ int main(void)
     printf("========================\n");
 
     print_frame(&frame);
+
+    learn_mac(frame.src_mac, 1);
+
+    print_mac_table();
 
     return 0;
 }
